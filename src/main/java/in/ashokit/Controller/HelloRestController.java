@@ -15,7 +15,7 @@ public class HelloRestController {
     public ResponseEntity<String> sayHello(@PathVariable String name) throws Exception{
         InetAddress inetAddress = InetAddress.getLocalHost();
         String ipAddress = inetAddress.getHostAddress();
-        String result = "Hello, " + name.toUpperCase() + "\n You have received this response from IP : " + ipAddress;
+        String result = "Hello, " + name.toUpperCase() + " Kumar" + "\n You have received this response from IP : " + ipAddress;
         return new ResponseEntity<>(result, HttpStatus.OK);
     }
 }
