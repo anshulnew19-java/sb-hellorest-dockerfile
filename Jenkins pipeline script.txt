@@ -1,12 +1,14 @@
+
 pipeline {
     agent any
 
     tools {
-        maven 'MAVEN'
+        maven 'MAVEN-3.9.10'
         jdk 'JDK21'
     }
 
     stages {
+
         stage('Git Clone') {
             steps {
                 git(
@@ -15,10 +17,38 @@ pipeline {
                 )
             }
         }
+
         stage('Maven Build') {
             steps {
                 sh 'mvn clean package'
             }
-        }        
+        }
+
+        stage('SonarQube Analysis') {
+            environment {
+                scannerHome = tool 'SonarScanner'
+            }
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh """
+                        ${scannerHome}/bin/sonar-scanner \
+                        -Dsonar.projectKey=sb-hellorest-dockerfile \
+                        -Dsonar.projectName=sb-hellorest-dockerfile \
+                        -Dsonar.sources=src/main/java \
+                        -Dsonar.java.binaries=target/classes
+                    """
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build and SonarQube Analysis completed successfully!'
+        }
+
+        failure {
+            echo 'Build or SonarQube Analysis failed!'
+        }
     }
 }
