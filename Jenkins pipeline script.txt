@@ -44,10 +44,24 @@ pipeline {
 
     post {
         success {
+             emailext(
+                subject: "Build Success",
+                to: "anshulnew20@gmail.com",
+                from: "anshul524@gmail.com",
+                body: "The build got success",
+                attachLog: true
+                )
             echo 'Build and SonarQube Analysis completed successfully!'
         }
 
         failure {
+            emailext(
+                subject: "Build failed",
+                to: "anshulnew20@gmail.com",
+                from: "anshul524@gmail.com",
+                body: "The build got failed",
+                attachLog: true
+                )
             echo 'Build or SonarQube Analysis failed!'
         }
     }
